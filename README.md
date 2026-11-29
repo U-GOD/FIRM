@@ -184,11 +184,32 @@ FIRM is the object those do not implement: a public curve a third party can fill
 | 2:25 | The deposit's hybrid verification on the explorer, and a local check that the same ML-DSA signature fails if one bit flips |
 | 2:50 | The limits, said out loud: the ML-DSA key can empty the book, mainnet verification is off, and the filler is our second key |
 
+Offer 3 is the live take: 0.01 fETH, the same line, a two-hour window, and a 40-block delay. The recorded A/B evidence remains the proof.
+
 ## Users
 
 The person this is for, later, is a filler who will commit capital because the cancel cannot land in the same block. We do not have that person on Diana this month.
 
 The honest first outsider is someone who runs the filler script against an offer we funded and keeps the tokens. We do not call our own second wallet a user. We do not invent a market maker.
+
+## The recording offer
+
+Offer 3 was opened on 29 November 2026 for the video. It is deliberately small, and it is not part of the filled/cancelled evidence.
+
+| Field | Value |
+| --- | --- |
+| Offer | 3 |
+| Input | 0.01 fETH (`10000000000000000`) |
+| Line | 20 fUSD to 16 fUSD per fETH |
+| Window | 29 November 2026, 03:54–05:54 UTC |
+| Cancel delay | 40 blocks |
+| Open block | 10,948,001 |
+| Open hash | `896D100D394E3DCFE5F57B2EF363EA70A84F4F12A590DFF745F8A11675F4F19B` |
+| Signed terms hash | `0x44fff947b0af81e0277b3f67d4231fdca9a04118313ace07f0b60a00602f9fd4` |
+
+The maker moved 0.01 fETH from idle into the offer and kept 1 base unit idle. The page reads it live. If it fills, the fill hash goes in [docs/RUN.md](docs/RUN.md); if it does not, the A/B evidence stands on its own.
+
+![Offer 3, open for the recording](docs/screenshots/live-offer.png)
 
 ## Status
 
@@ -200,6 +221,7 @@ The honest first outsider is someone who runs the filler script against an offer
 | Diana deployment | `0x9faf23f3014c0922ca7d70da87b6783a3d2b5619`. `tokenA` is fETH, `tokenB` is fUSD. The deployer window is closed |
 | Offer A | Filled during the cancel delay. Hashes are in [docs/RUN.md](docs/RUN.md) |
 | Offer B | Cancel matured, fill reverted, input returned to idle. Hashes are in [docs/RUN.md](docs/RUN.md) |
+| Offer C (recording) | Opened for a two-hour recording window at block 10,948,001. See [The recording offer](#the-recording-offer) |
 | Page | `npm run page` serves `web/`; `npm run build` writes `web/dist/`. The live book is the landing page. Offer sheets and the receipt record are hash routes. A wallet on Diana can deposit and fill while an EVM window is open; the page cannot open one, and the scripts do. Open, cancel, and withdraw stay in the scripts. Hashes link to [docs/RUN.md](docs/RUN.md). The explorer opens on mainnet until its header is set to Testnet |
 | Audit | Both stages are in [docs/AUDIT.md](docs/AUDIT.md). Stage 1 scored 72. Stage 2 scored 78. Both are risk medium, and quantum readiness is not scored. The PDFs are [docs/audit/2026-11-27-stage-1.pdf](docs/audit/2026-11-27-stage-1.pdf) and [docs/audit/2026-11-28-stage-2.pdf](docs/audit/2026-11-28-stage-2.pdf) |
 | Outside filler | Not recruited |
