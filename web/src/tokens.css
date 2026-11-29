@@ -1,13 +1,18 @@
 :root {
-  --ground: #10100e;
-  --ink: #f3f0e8;
-  --soft: #b7b3a8;
-  --faint: #7c786e;
-  --rule: #2c2c28;
-  --stamp: #f3f0e8;
-  --stamp-ink: #10100e;
-  --accent: #e0a24a;
-  --accent-ink: #1a140c;
+  --paper: #f3efe4;
+  --sheet: #faf7f0;
+  --ink: #1c1914;
+  --soft: #3f3a32;
+  --faint: #6f685c;
+  --rule: #ddd4c3;
+  --rule-strong: #c8bda9;
+  --filled: #6b3a2a;
+  --open: #1e4636;
+  --pending: #7a4e12;
+  --cancelled: #6e2c2c;
+  --button: #1c1914;
+  --button-ink: #f3efe4;
+  --focus: #1c1914;
   --font-serif: Newsreader, Georgia, "Iowan Old Style", serif;
   --font-sans: "IBM Plex Sans", "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", Consolas, monospace;
@@ -19,8 +24,6 @@
   --space-6: 32px;
   --space-7: 48px;
   --space-8: 64px;
-  --page: 1040px;
-  --line: 1px solid var(--rule);
-  --radius: 0;
-  --nav: 10;
+  --page: 1088px;
+  --radius: 2px;
 }
