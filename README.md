@@ -115,7 +115,7 @@ sequenceDiagram
   Book->>Maker: output tokens at the curve
 ```
 
-Deposit prefers a hybrid `MsgCrossVMCall`, so the maker never opens an EVM window. The docs say that call was re-enabled on Diana by governance proposal 37. We have not re-read the live circuit breaker, because the public REST route we tried returned "Not Implemented". The first coding task is a spike. If the call is refused, the fallback is one short window scoped to the token and the book, three transactions (approve, deposit, approve zero), and the README will say that this fallback has a race the hybrid path does not.
+Deposit prefers a hybrid `MsgCrossVMCall`, so the maker never opens an EVM window. The docs say that call was re-enabled on Diana by governance proposal 37. We have not re-read the live circuit breaker, because the public REST route we tried returned "Not Implemented". The first coding task was a spike; its receipts are in [docs/SPIKE.md](docs/SPIKE.md). If the call is refused, the fallback is one short window scoped to the token and the book, three transactions (approve, deposit, approve zero), and the README will say that this fallback has a race the hybrid path does not.
 
 After the tokens are in the book, withdraw is an ML-DSA-87 signature. Closing the maker's window is then enough. The classical key has nothing left to sign that the book will accept.
 
@@ -127,7 +127,7 @@ The page surfaces the attack next to the recorded ML-DSA sequence. The hashes ar
 
 The contest build is one book, one pair, and a recorded attack.
 
-We will ship:
+The build ships:
 
 - Deposit, open, full fill, delayed cancel, withdraw.
 - ML-DSA-87 checked with the Diana precompiles. Forge etches a mock and does not prove FIPS 204. `npm run spike` is the real signature check.
