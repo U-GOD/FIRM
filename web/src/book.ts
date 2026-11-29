@@ -6,10 +6,12 @@ import { el, externalLink, hashLink, sectionHead } from "./dom.js";
 import {
   agrees,
   blockNumber,
+  displayStatus,
+  displayStatusClass,
+  isExpired,
   priceLabel,
   short,
   shortHash,
-  statusClass,
   statusName,
   tokenLabel,
   whenUtc,
@@ -20,7 +22,7 @@ import { BOOK, recordedFor, RUN_LOG, SPEC, runHash } from "./runs.js";
 export async function bookView(): Promise<HTMLElement> {
   const [read, now] = await Promise.all([readBook(), head().catch(() => null)]);
   const live = read.offers.find(
-    (offer) => offer.status === 1 || offer.status === 3,
+    (offer) => (offer.status === 1 && !isExpired(offer)) || offer.status === 3,
   );
   const focus =
     live ??
@@ -178,7 +180,13 @@ function offerRow(offer: LiveOffer): HTMLTableRowElement {
 
   const status = el("td");
   status.dataset.label = "Status";
-  status.append(el("span", `status ${statusClass(offer.status)}`.trim(), statusName(offer.status)));
+  status.append(
+    el(
+      "span",
+      `status ${displayStatusClass(offer)}`.trim(),
+      displayStatus(offer),
+    ),
+  );
 
   const ready = el(
     "td",
@@ -197,14 +205,20 @@ function offerRow(offer: LiveOffer): HTMLTableRowElement {
 function countLine(offers: LiveOffer[]): string {
   const count = (status: number): number =>
     offers.filter((offer) => offer.status === status).length;
-  const open = count(1);
   const pending = count(3);
   const filled = count(2);
   const cancelled = count(4);
+  const liveOpen = offers.filter(
+    (offer) => offer.status === 1 && !isExpired(offer),
+  ).length;
+  const expired = offers.filter(
+    (offer) => offer.status === 1 && isExpired(offer),
+  ).length;
   const parts = [
     `${offers.length} offer${offers.length === 1 ? "" : "s"}`,
-    `${open} open`,
+    `${liveOpen} open`,
   ];
+  if (expired > 0) parts.push(`${expired} expired`);
   if (pending > 0) parts.push(`${pending} cancel pending`);
   parts.push(`${filled} filled`, `${cancelled} cancelled`);
   return parts.join(" · ");
@@ -213,6 +227,7 @@ function countLine(offers: LiveOffer[]): string {
 function recordedLabel(offer: LiveOffer): string {
   const recorded = recordedFor(offer.id);
   if (!recorded) {
+    if (isExpired(offer)) return "Window closed. No fill.";
     if (offer.status === 1) return "Open now. No fill yet.";
     if (offer.status === 3) return "Cancel pending. No fill yet.";
     return "Not in the run log.";
@@ -234,7 +249,7 @@ async function focusSection(offer: LiveOffer): Promise<HTMLElement> {
   const aside = el("a", "quiet-button", "Term sheet");
   aside.href = `#/offer/${offer.id}`;
   section.append(
-    sectionHead("Offer in focus", `Offer ${offer.id} / ${statusName(offer.status)}`, aside),
+    sectionHead("Offer in focus", `Offer ${offer.id} / ${displayStatus(offer)}`, aside),
   );
 
   const grid = el("div", "focus-grid");
@@ -284,12 +299,18 @@ function curveCaption(offer: LiveOffer): string {
   if (recorded && agrees(offer) && recorded.fillStatus === "reverted") {
     return `The line is the signed price. The attempted fill in block ${blockNumber(recorded.fillBlock)} reverted after the cancel matured.`;
   }
+  if (isExpired(offer)) {
+    return `The line is the signed price. The window closed at ${whenUtc(offer.endTime)}; a fill now reverts.`;
+  }
   return "The line is the signed price. The book prices every fill from this line and the block time.";
 }
 
 function focusCopy(offer: LiveOffer): string {
   const recorded = recordedFor(offer.id);
   if (!recorded || !agrees(offer)) {
+    if (isExpired(offer)) {
+      return `The signed window closed at ${whenUtc(offer.endTime)}. A fill reverts; a cancel can return the input to idle.`;
+    }
     return `The offer is ${statusName(offer.status).toLowerCase()}. The contract prices a fill at the block time.`;
   }
   const diff = recorded.cancelReadyAt - recorded.fillBlock;
