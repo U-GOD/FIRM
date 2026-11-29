@@ -186,6 +186,8 @@ FIRM is the object those do not implement: a public curve a third party can fill
 
 Offer 3 is the live take: 0.01 fETH, the same line, a two-hour window, and a 40-block delay. The recorded A/B evidence remains the proof.
 
+The recorded cut is [docs/demo/firm-demo.mp4](docs/demo/firm-demo.mp4) (2:39, captions, synthetic scratch voice). The caption-only master is [docs/demo/firm-clean.mp4](docs/demo/firm-clean.mp4). The exact cue sheet is in [docs/demo/VOICEOVER.md](docs/demo/VOICEOVER.md).
+
 ## Users
 
 The person this is for, later, is a filler who will commit capital because the cancel cannot land in the same block. We do not have that person on Diana this month.
@@ -227,7 +229,7 @@ When the camera is rolling, `npm run fill-c` starts the ML-DSA cancel and fills 
 | Page | `npm run page` serves `web/`; `npm run build` writes `web/dist/`. The live book is the landing page. Offer sheets and the receipt record are hash routes. A wallet on Diana can deposit and fill while an EVM window is open; the page cannot open one, and the scripts do. Open, cancel, and withdraw stay in the scripts. Hashes link to [docs/RUN.md](docs/RUN.md). The explorer opens on mainnet until its header is set to Testnet |
 | Audit | Both stages are in [docs/AUDIT.md](docs/AUDIT.md). Stage 1 scored 72. Stage 2 scored 78. Both are risk medium, and quantum readiness is not scored. The PDFs are [docs/audit/2026-11-27-stage-1.pdf](docs/audit/2026-11-27-stage-1.pdf) and [docs/audit/2026-11-28-stage-2.pdf](docs/audit/2026-11-28-stage-2.pdf) |
 | Outside filler | Not recruited |
-| Video | Not recorded |
+| Video | Recorded 29 November 2026: [docs/demo/firm-demo.mp4](docs/demo/firm-demo.mp4) (2:39, captions). Clean master: [docs/demo/firm-clean.mp4](docs/demo/firm-clean.mp4) |
 
 Deployed on 25 November 2026. The deployer is `qor1y54dky94wj7sfj80pjmp4vkg7gjv35luf24fxs`. It holds QOR for gas and no fest tokens. Its ML-DSA key is algorithm 1 with `possession_proven` true.
 
