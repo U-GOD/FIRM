@@ -37,8 +37,31 @@ export function priceLabel(price: bigint, tokenOut: Address): string {
   return `${formatUnits(price, token.decimals)} ${token.symbol}`;
 }
 
-export function when(seconds: bigint): string {
-  return new Date(Number(seconds) * 1000).toISOString();
+export function whenUtc(seconds: bigint): string {
+  const date = new Date(Number(seconds) * 1000);
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "UTC",
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).format(date);
+  return `${parts} UTC`;
+}
+
+export function blockNumber(value: bigint): string {
+  return new Intl.NumberFormat("en-US").format(Number(value));
+}
+
+export function short(value: string, head = 6, tail = 4): string {
+  if (value.length <= head + tail + 1) return value;
+  return `${value.slice(0, head)}…${value.slice(-tail)}`;
+}
+
+export function shortHash(value: string): string {
+  return short(value, 8, 6);
 }
 
 export function agrees(offer: LiveOffer): boolean {
