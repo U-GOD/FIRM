@@ -1,42 +1,121 @@
-import { copyButton } from "./copy.js";
-import { EXPLORER, RUNS } from "./runs.js";
+import { el, hashRow } from "./dom.js";
+import { blockNumber, shortHash } from "./format.js";
+import { RECORDED, RUNS } from "./runs.js";
+import { blockTimeline } from "./timeline.js";
 
 export function recordView(): HTMLElement {
-  const page = document.createElement("article");
-  page.className = "view";
-  const back = document.createElement("a");
-  back.className = "back";
-  back.href = "#/book";
-  back.textContent = "Book";
-  const title = document.createElement("h1");
-  title.textContent = "Record";
-  const lede = document.createElement("p");
-  lede.className = "lede";
-  lede.textContent = "Every hash below is from the Diana runs. Open one, or copy it. Nothing on this page is a sample.";
-  const note = document.createElement("p");
-  note.className = "note";
-  note.textContent = "Links open explore.qore.network. That site starts on mainnet. Set its header to Testnet before reading a Diana hash.";
-  page.append(back, title, lede, note);
+  const page = el("article", "view");
+  const back = el("a", "back", "Book");
+  back.href = "#/";
+  page.append(back);
+
+  const head = el("div", "record-head");
+  const title = el("div");
+  title.append(el("p", "eyebrow", "Run log / Diana testnet"), el("h1", "", "Record"));
+  head.append(
+    title,
+    el(
+      "p",
+      "note",
+      "Every hash below is copied from docs/RUN.md. Nothing on this page is a sample.",
+    ),
+  );
+  page.append(head);
+  page.append(
+    el(
+      "p",
+      "record-lede",
+      "The book has two recorded outcomes. Offer A fills before the post-quantum cancel matures. Offer B lets the cancel mature, and the fill reverts. The hashes are the evidence.",
+    ),
+  );
+  page.append(
+    el(
+      "p",
+      "record-warning",
+      "Links open explore.qore.network. That site starts on mainnet. Set its header to Testnet before reading a Diana hash.",
+    ),
+  );
+
   for (const run of RUNS) {
-    const heading = document.createElement("h2");
-    heading.textContent = run.title;
-    const list = document.createElement("ul");
-    list.className = "blotter";
-    for (const row of run.rows) {
-      const item = document.createElement("li");
-      const step = document.createElement("span");
-      step.className = "step";
-      step.textContent = row.step;
-      const link = document.createElement("a");
-      link.className = "mono";
-      link.href = `${EXPLORER}${row.hash}`;
-      link.rel = "noreferrer";
-      link.target = "_blank";
-      link.textContent = row.hash;
-      item.append(step, link, copyButton(row.hash, row.step));
-      list.append(item);
-    }
-    page.append(heading, list);
+    page.append(runSection(run));
   }
   return page;
+}
+
+function runSection(run: (typeof RUNS)[number]): HTMLElement {
+  const { id, title, rows } = run;
+  const section = el("section", "run");
+  const recorded = id === 1n ? RECORDED.offerA : RECORDED.offerB;
+  const filled = recorded.fillStatus === "success";
+  const runHead = el("div", "run-head");
+  const heading = el("div");
+  heading.append(
+    el("p", "eyebrow", `Offer ${id} / run log`),
+    el("h2", "", title),
+  );
+  runHead.append(
+    heading,
+    el(
+      "p",
+      `status ${filled ? "filled" : "cancelled"}`,
+      filled ? "Filled" : "Cancelled",
+    ),
+  );
+  section.append(runHead);
+
+  const diff = recorded.cancelReadyAt - recorded.fillBlock;
+  section.append(
+    el(
+      "p",
+      "run-summary",
+      filled
+        ? `The attacker's startCancel, fill at a price of 1, and withdraw all reverted. The ML-DSA cancel started at block ${blockNumber(recorded.cancelStart)} and matured at ${blockNumber(recorded.cancelReadyAt)}. The fill at ${blockNumber(recorded.fillBlock)} still cleared, ${blockNumber(diff)} blocks before the delay ended.`
+        : `The ML-DSA cancel started at block ${blockNumber(recorded.cancelStart)} and matured at ${blockNumber(recorded.cancelReadyAt)}. The fill at ${blockNumber(recorded.fillBlock)} reverted, ${blockNumber(-diff)} blocks after the delay ended. finalizeCancel returned the input to idle.`,
+    ),
+  );
+
+  const grid = el("div", "run-grid");
+  grid.append(
+    blockTimeline({
+      cancelStart: recorded.cancelStart,
+      cancelReadyAt: recorded.cancelReadyAt,
+      fillBlock: recorded.fillBlock,
+      fillStatus: recorded.fillStatus,
+    }),
+  );
+
+  const table = el("table", "receipts");
+  const thead = el("thead");
+  const headRow = el("tr");
+  for (const label of ["Step", "Receipt", "Status"]) {
+    const th = el("th", "", label);
+    th.scope = "col";
+    headRow.append(th);
+  }
+  thead.append(headRow);
+  const tbody = el("tbody");
+  for (const row of rows) {
+    const item = el("tr");
+    const step = el("td", "step", row.step);
+    step.dataset.label = "Step";
+    const receipt = el("td");
+    receipt.dataset.label = "Receipt";
+    receipt.append(hashRow(row.hash, shortHash(row.hash)));
+    const status = el("td");
+    status.dataset.label = "Status";
+    const reverted = /attacker|matured fill/i.test(row.step);
+    status.append(
+      el(
+        "span",
+        `receipt-status ${reverted ? "revert" : "success"}`,
+        reverted ? "Reverted" : "Confirmed",
+      ),
+    );
+    item.append(step, receipt, status);
+    tbody.append(item);
+  }
+  table.append(thead, tbody);
+  grid.append(table);
+  section.append(grid);
+  return section;
 }
