@@ -120,7 +120,7 @@ export async function switchToDiana(): Promise<void> {
 export async function connectWallet(): Promise<void> {
   if (state.status === "pending") return;
   if (!window.ethereum) {
-    setState({ status: "idle" }, "This browser has no wallet. Install one that can add chain 9800, then press Connect again.");
+    setState({ status: "idle" }, "This browser has no wallet. Install one that can add chain 9800, then press Wallet again.");
     return;
   }
   const injected = window.ethereum;
@@ -219,7 +219,7 @@ export function mountWallet(button: HTMLButtonElement, noteNode: HTMLElement): v
     }
     button.disabled = false;
     if (state.status !== "connected") {
-      button.textContent = "Connect";
+      button.textContent = "Wallet";
       button.classList.remove("ghost");
       menu.hidden = true;
       return;
