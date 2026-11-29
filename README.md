@@ -209,6 +209,8 @@ Offer 3 was opened on 29 November 2026 for the video. It is deliberately small, 
 
 The maker moved 0.01 fETH from idle into the offer and kept 1 base unit idle. The page reads it live. If it fills, the fill hash goes in [docs/RUN.md](docs/RUN.md); if it does not, the A/B evidence stands on its own.
 
+When the camera is rolling, `npm run fill-c` starts the ML-DSA cancel and fills during the 40-block delay. The state file is `broadcast/offer-c-fill.json`, so a retry resumes instead of opening a second cancel.
+
 ![Offer 3, open for the recording](docs/screenshots/live-offer.png)
 
 ## Status
