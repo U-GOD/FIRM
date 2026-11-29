@@ -61,13 +61,10 @@ export function accountDock(): HTMLElement {
   const form = depositForm();
   section.append(heading, read, form);
 
-  let busy = false;
+  let generation = 0;
   const paint = (): void => {
-    if (busy) return;
-    busy = true;
-    void paintHoldings(read, form).finally(() => {
-      busy = false;
-    });
+    const current = ++generation;
+    void paintHoldings(read, form, () => current === generation);
   };
   const unsubscribe = subscribeWallet(paint);
   const timer = window.setInterval(paint, 15_000);
@@ -79,7 +76,11 @@ export function accountDock(): HTMLElement {
   return section;
 }
 
-async function paintHoldings(read: HTMLElement, form: HTMLFormElement): Promise<void> {
+async function paintHoldings(
+  read: HTMLElement,
+  form: HTMLFormElement,
+  current: () => boolean,
+): Promise<void> {
   const state = walletState();
   form.hidden = state.status !== "connected" || state.chainId !== 9800;
   if (state.status === "pending") {
@@ -106,10 +107,11 @@ async function paintHoldings(read: HTMLElement, form: HTMLFormElement): Promise<
   if (read.childElementCount === 0) read.replaceChildren(line("Reading balances."));
   try {
     const held = await holdings(state.address);
-    if (walletState().status !== "connected") return;
+    if (!current()) return;
     syncTokens(form, held);
     read.replaceChildren(holdingList(state.address, held));
   } catch (error) {
+    if (!current()) return;
     read.replaceChildren(line(txMessage(error)));
   }
 }
