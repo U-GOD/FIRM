@@ -360,7 +360,7 @@ function attackSection(): HTMLElement {
     el(
       "caption",
       "visually-hidden",
-      "Calls made with the publisher's secp256k1 key, all reverted",
+      "Calls made with the maker's secp256k1 key, all reverted",
     ),
   );
   const attackRows: [string, string][] = [
