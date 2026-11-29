@@ -250,8 +250,10 @@ export function fillDesk(offer: LiveOffer): HTMLElement {
   heading.textContent = "Fill";
   const body = document.createElement("div");
   section.append(heading, body);
+  let generation = 0;
   const paint = (): void => {
-    void paintFill(offer, body);
+    const current = ++generation;
+    void paintFill(offer, body, () => current === generation);
   };
   const unsubscribe = subscribeWallet(paint);
   const timer = window.setInterval(paint, 12_000);
@@ -263,16 +265,23 @@ export function fillDesk(offer: LiveOffer): HTMLElement {
   return section;
 }
 
-async function paintFill(offer: LiveOffer, body: HTMLElement): Promise<void> {
+async function paintFill(
+  offer: LiveOffer,
+  body: HTMLElement,
+  current: () => boolean,
+): Promise<void> {
   if (body.dataset.busy === "1") return;
   body.replaceChildren(line("Reading the curve."));
   try {
     const now = await head();
+    if (!current()) return;
     const gate = fillGate(offer, now.time, now.block);
     const summary = document.createElement("p");
     summary.textContent = gate.reason;
-    body.replaceChildren(summary);
-    if (!gate.ok) return;
+    if (!gate.ok) {
+      body.replaceChildren(summary);
+      return;
+    }
     const price = unitPrice(offer, now.time);
     const gross = payment(offer.amountIn, price);
     const quote = document.createElement("p");
@@ -281,7 +290,6 @@ async function paintFill(offer: LiveOffer, body: HTMLElement): Promise<void> {
     const windowNote = document.createElement("p");
     windowNote.className = "note";
     windowNote.textContent = "Diana executes this fill as an EVM call only while your account has an open EVM window. The page cannot open one.";
-    body.append(quote, windowNote);
     const state = walletState();
     if (state.status !== "connected" || state.chainId !== 9800) {
       const button = document.createElement("button");
@@ -291,7 +299,7 @@ async function paintFill(offer: LiveOffer, body: HTMLElement): Promise<void> {
       button.addEventListener("click", () => {
         void connectWallet();
       });
-      body.append(button);
+      body.replaceChildren(summary, quote, windowNote, button);
       return;
     }
     const [balance, allowed] = await Promise.all([
@@ -303,6 +311,7 @@ async function paintFill(offer: LiveOffer, body: HTMLElement): Promise<void> {
       }),
       allowanceOf(offer.tokenOut, state.address),
     ]);
+    if (!current()) return;
     const have = document.createElement("p");
     have.className = "note";
     have.textContent = `Wallet holds ${wholeUnits(balance, offer.tokenOut)}. Approved ${wholeUnits(allowed, offer.tokenOut)}.`;
@@ -317,8 +326,9 @@ async function paintFill(offer: LiveOffer, body: HTMLElement): Promise<void> {
     button.addEventListener("click", () => {
       void runFill(offer, gross, button, status);
     });
-    body.append(have, button, status);
+    body.replaceChildren(summary, quote, windowNote, have, button, status);
   } catch (error) {
+    if (!current()) return;
     body.replaceChildren(line(txMessage(error)));
   }
 }
