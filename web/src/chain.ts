@@ -157,7 +157,9 @@ export async function readBook(): Promise<BookRead> {
   const { tokenA, tokenB, nextId } = await readTokens();
   const count = nextId > 0n ? nextId - 1n : 0n;
   const cap = count > readCap ? readCap : count;
-  const ids = Array.from({ length: Number(cap) }, (_, index) => BigInt(index + 1));
+  // A live book should show the newest offers, not the first page of a long history.
+  const first = count > readCap ? nextId - readCap : 1n;
+  const ids = Array.from({ length: Number(cap) }, (_, index) => first + BigInt(index));
   const read = await Promise.all(ids.map((id) => readOffer(id)));
   return {
     tokenA,
