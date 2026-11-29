@@ -61,3 +61,19 @@ Recorded on 26 November 2026. Offer 2 on the same book. It locks 0.01 fETH (`10^
 
 Cancel started at height 10758125. `cancelReadyAt` is block 10758165. The fill receipt is status `0x0` in block 10758171. After finalize, offer 2 is cancelled, fETH reserved is 0, and the maker's idle fETH is `10000000000000001` (the 0.01 fETH plus the 1 base unit left from offer A). The filler window read was `found: false` and `live: false`.
 
+## Offer C (recording)
+
+Opened on 29 November 2026 for the three-minute recording. This offer is not part of the filled/cancelled evidence above. It is a live, time-boxed take.
+
+| Field | Value |
+| --- | --- |
+| Offer | 3 |
+| Amount | 0.01 fETH (`10000000000000000`) |
+| Line | 20 fUSD to 16 fUSD per fETH |
+| Window | 29 November 2026, 03:54–05:54 UTC |
+| Cancel delay | 40 blocks |
+| Open block | 10,948,001 |
+| Open hash | `896D100D394E3DCFE5F57B2EF363EA70A84F4F12A590DFF745F8A11675F4F19B` |
+| Terms hash | `0x44fff947b0af81e0277b3f67d4231fdca9a04118313ace07f0b60a00602f9fd4` |
+
+The open transaction left the maker with 1 base unit idle and reserved 0.01 fETH. If the offer fills, the fill receipt belongs here. If the window closes unfilled, the status remains Open until the maker cancels. The page labels that state Expired.
