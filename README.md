@@ -134,7 +134,7 @@ The build ships:
 - A linear curve, a cancel delay, and a fee field that the demo sets to zero.
 - An attacker script that uses the maker's secp256k1 key and shows the reverts.
 - A filler script on a second key we control. That key is operator inventory. It is not a user.
-- A single settlement-book page: the live book is the landing, an offer sheet prices the line and shows the block sequence, and the record lists every receipt. A Diana wallet can deposit and fill. Opening, cancelling, and withdrawing stay with the post-quantum signature.
+- A single settlement-book page: the live book is the landing, an offer sheet prices the line and shows the block sequence, and the record lists every receipt. A Diana wallet can deposit and fill while an EVM window is open; the scripts open that window. Opening, cancelling, and withdrawing stay with the post-quantum signature.
 - Two QCAI audit reports and a short map of what we did with each finding.
 - `AI_USAGE.md`, written while the work happens.
 
@@ -200,7 +200,7 @@ The honest first outsider is someone who runs the filler script against an offer
 | Diana deployment | `0x9faf23f3014c0922ca7d70da87b6783a3d2b5619`. `tokenA` is fETH, `tokenB` is fUSD. The deployer window is closed |
 | Offer A | Filled during the cancel delay. Hashes are in [docs/RUN.md](docs/RUN.md) |
 | Offer B | Cancel matured, fill reverted, input returned to idle. Hashes are in [docs/RUN.md](docs/RUN.md) |
-| Page | `npm run page` serves `web/`; `npm run build` writes `web/dist/`. The live book is the landing page. Offer sheets and the receipt record are hash routes. A wallet on Diana can deposit and fill. Open, cancel, and withdraw stay in the scripts. Hashes link to [docs/RUN.md](docs/RUN.md). The explorer opens on mainnet until its header is set to Testnet |
+| Page | `npm run page` serves `web/`; `npm run build` writes `web/dist/`. The live book is the landing page. Offer sheets and the receipt record are hash routes. A wallet on Diana can deposit and fill while an EVM window is open; the page cannot open one, and the scripts do. Open, cancel, and withdraw stay in the scripts. Hashes link to [docs/RUN.md](docs/RUN.md). The explorer opens on mainnet until its header is set to Testnet |
 | Audit | Both stages are in [docs/AUDIT.md](docs/AUDIT.md). Stage 1 scored 72. Stage 2 scored 78. Both are risk medium, and quantum readiness is not scored. The PDFs are [docs/audit/2026-11-27-stage-1.pdf](docs/audit/2026-11-27-stage-1.pdf) and [docs/audit/2026-11-28-stage-2.pdf](docs/audit/2026-11-28-stage-2.pdf) |
 | Outside filler | Not recruited |
 | Video | Not recorded |
