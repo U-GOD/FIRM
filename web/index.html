@@ -3,11 +3,23 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>FIRM</title>
+    <meta name="theme-color" content="#f3efe4" />
+    <meta
+      name="description"
+      content="FIRM is a settlement book for firm Dutch offers on QoreChain. A leaked classical key cannot cancel, reprice, or redirect the inventory."
+    />
+    <meta property="og:title" content="FIRM — settlement book" />
+    <meta
+      property="og:description"
+      content="Firm Dutch offers on QoreChain Diana. ML-DSA-87 authority, a signed cancel delay, and receipts for every fill."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>FIRM — settlement book</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/src/tokens.css" />
@@ -16,18 +28,21 @@
   <body>
     <a class="skip" href="#content">Skip to content</a>
     <header class="bar">
-      <a class="wordmark" href="#/">FIRM</a>
-      <nav aria-label="App">
-        <a href="#/" data-nav="landing">Landing</a>
-        <a href="#/book" data-nav="book">Book</a>
-        <a href="#/record" data-nav="record">Record</a>
-        <a href="https://github.com/U-GOD/FIRM" rel="noreferrer" target="_blank">Spec</a>
-      </nav>
-      <p class="chain">Diana · 9800</p>
-      <button type="button" id="connect" class="button connect">Connect</button>
-      <p id="wallet-note" class="wallet-note" aria-live="polite"></p>
+      <div class="bar-inner">
+        <a class="wordmark" href="#/">FIRM</a>
+        <nav aria-label="Settlement book">
+          <a href="#/" data-nav="book">Book</a>
+          <a href="#/record" data-nav="record">Record</a>
+          <a href="https://github.com/U-GOD/FIRM" rel="noreferrer" target="_blank">Repo</a>
+        </nav>
+        <p class="chain">Diana · 9800 · read + fill</p>
+        <div class="wallet-slot">
+          <button type="button" id="connect" class="wallet-button">Wallet</button>
+          <p id="wallet-note" class="wallet-note" aria-live="polite"></p>
+        </div>
+      </div>
     </header>
-    <main id="content">
+    <main id="content" tabindex="-1">
       <p id="notice" class="note" aria-live="polite"></p>
       <div id="outlet"></div>
     </main>
