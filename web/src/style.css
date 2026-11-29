@@ -23,8 +23,8 @@ body {
 }
 
 ::selection {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--focus);
+  color: var(--button-ink);
 }
 
 a {
@@ -475,6 +475,10 @@ h3 {
 
 .status.cancelled {
   color: var(--cancelled);
+}
+
+.status.expired {
+  color: var(--faint);
 }
 
 .button {
