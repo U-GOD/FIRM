@@ -7,6 +7,7 @@ dist/
 .env.*
 !.env.example
 *.log
+.vercel/
 .DS_Store
 docs/frontend-design-plan.md
 docs/ui-research.md
