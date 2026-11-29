@@ -56,7 +56,7 @@ function hero(read: BookRead, block: bigint | null): HTMLElement {
     el(
       "p",
       "hero-note",
-      "No owner. No upgrade. Full fill. The browser can read and fill; opening, cancelling, and withdrawing are signed scripts.",
+      "No owner. No upgrade. Full fill. A wallet can deposit or fill while an EVM window is open; opening, cancelling, and withdrawing are signed scripts.",
     ),
   );
 
@@ -453,7 +453,7 @@ function deskSection(read: BookRead): HTMLElement {
     el(
       "p",
       "lede",
-      "A browser wallet can deposit either token and fill an open offer. Opening, cancelling, and withdrawing need the maker's ML-DSA-87 signature and stay in the scripts. The connected wallet is not the maker.",
+      "A browser wallet can deposit either token and fill an open offer while your Diana account has an open EVM window. The scripts in script/live/ open that window; this page cannot. Opening, cancelling, and withdrawing need the maker's ML-DSA-87 signature. The connected wallet is not the maker.",
     ),
   );
   if (!read.offers.some((offer) => offer.status === 1)) {
