@@ -53,7 +53,8 @@ function stopWhenDetached(node: HTMLElement, stop: () => void): void {
 export function accountDock(): HTMLElement {
   const section = document.createElement("section");
   section.className = "dock";
-  const heading = document.createElement("h2");
+  const heading = document.createElement("p");
+  heading.className = "eyebrow";
   heading.textContent = "Wallet";
   const read = document.createElement("div");
   read.className = "dock-read";
@@ -87,11 +88,11 @@ async function paintHoldings(read: HTMLElement, form: HTMLFormElement): Promise<
   }
   if (state.status !== "connected") {
     const text = document.createElement("p");
-    text.textContent = "Connect a wallet to see balances, deposit into the book, or fill an open offer.";
+    text.textContent = "Connect a wallet to see balances and deposit into the book. Filling an open offer uses the same wallet.";
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "button";
-    button.textContent = "Connect";
+    button.className = "button ghost";
+    button.textContent = "Connect wallet";
     button.addEventListener("click", () => {
       void connectWallet();
     });
@@ -268,20 +269,21 @@ async function paintFill(offer: LiveOffer, body: HTMLElement): Promise<void> {
   try {
     const now = await head();
     const gate = fillGate(offer, now.time, now.block);
-    const price = unitPrice(offer, now.time);
-    const gross = payment(offer.amountIn, price);
     const summary = document.createElement("p");
     summary.textContent = gate.reason;
+    body.replaceChildren(summary);
+    if (!gate.ok) return;
+    const price = unitPrice(offer, now.time);
+    const gross = payment(offer.amountIn, price);
     const quote = document.createElement("p");
     quote.className = "quote";
     quote.textContent = `At this block the line is ${priceLabel(price, offer.tokenOut)}. A full fill pays ${wholeUnits(gross, offer.tokenOut)}.`;
-    body.replaceChildren(summary, quote);
-    if (!gate.ok) return;
+    body.append(quote);
     const state = walletState();
     if (state.status !== "connected" || state.chainId !== 9800) {
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "button";
+      button.className = "button ghost";
       button.textContent = "Connect to fill";
       button.addEventListener("click", () => {
         void connectWallet();
