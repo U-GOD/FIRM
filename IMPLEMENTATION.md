@@ -473,7 +473,7 @@ Suggested terms once decimals are 18. Scale down if the faucet is tight. Do not 
 
 `web/` is a Vite page. `#/` is the landing. Enter the app goes to `#/book`.
 
-The book, each offer, and the record read Diana with viem. A browser wallet can connect to chain 9800, deposit fETH or fUSD into its own idle balance, and fill an offer while the window is open and a cancel has not matured. The page sends `approve` when the allowance is short, then `deposit` or `fill`. It does not hold a key.
+The book, each offer, and the record read Diana with viem. A browser wallet can connect to chain 9800, deposit fETH or fUSD into its own idle balance, and fill an offer while an EVM authorisation window is open and a cancel has not matured. The page sends `approve` when the allowance is short, then `deposit` or `fill`. It does not open the window, and it does not hold a key.
 
 Opening, cancelling, and withdrawing stay in the scripts. Those calls need an ML-DSA-87 signature, and a browser wallet cannot produce one. The page says so.
 
