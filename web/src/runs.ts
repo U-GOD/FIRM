@@ -10,8 +10,10 @@ export const RECORDED = {
     id: 1n,
     amount: 10n ** 17n,
     status: 2,
+    cancelStart: 10698053n,
     cancelReadyAt: 10698093n,
     fillBlock: 10698057n,
+    fillStatus: "success" as const,
     unitPrice: 19918889n,
     gross: 1991888n,
     recordedOn: "25 November 2026",
@@ -22,8 +24,10 @@ export const RECORDED = {
     id: 2n,
     amount: 10n ** 16n,
     status: 4,
+    cancelStart: 10758125n,
     cancelReadyAt: 10758165n,
     fillBlock: 10758171n,
+    fillStatus: "reverted" as const,
     recordedOn: "26 November 2026",
     runTitle: "Offer B",
     fillStep: "Matured fill",
@@ -40,8 +44,9 @@ export function runHash(title: string, step: string): string | undefined {
   return RUNS.find((run) => run.title === title)?.rows.find((row) => row.step === step)?.hash;
 }
 
-export const RUNS: { title: string; rows: { step: string; hash: string }[] }[] = [
+export const RUNS: { id: bigint; title: string; rows: { step: string; hash: string }[] }[] = [
   {
+    id: 1n,
     title: "Offer A",
     rows: [
       { step: "Convert 0.1 fETH plus 1 base unit", hash: "95B38D4EF2266EDA3A3906A2B33C6CCA1F4F1A605B6BD2CFBED33A60BE812E23" },
@@ -65,6 +70,7 @@ export const RUNS: { title: string; rows: { step: string; hash: string }[] }[] =
     ],
   },
   {
+    id: 2n,
     title: "Offer B",
     rows: [
       { step: "Convert 0.01 fETH", hash: "46A2328D8D0B1219FAA65FF1D43F8FF75B319E1254A8CF281E737BEA18EC74AF" },
