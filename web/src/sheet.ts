@@ -7,10 +7,11 @@ import { el, hashRow, sectionHead } from "./dom.js";
 import {
   agrees,
   blockNumber,
+  displayStatus,
+  displayStatusClass,
+  isExpired,
   priceLabel,
   shortHash,
-  statusClass,
-  statusName,
   whenUtc,
   wholeUnits,
 } from "./format.js";
@@ -51,7 +52,11 @@ export async function sheetView(id: bigint): Promise<HTMLElement> {
   );
   header.append(
     heading,
-    el("p", `status ${statusClass(offer.status)}`.trim(), statusName(offer.status)),
+    el(
+      "p",
+      `status ${displayStatusClass(offer)}`.trim(),
+      displayStatus(offer),
+    ),
   );
   page.append(header);
   page.append(el("p", "lede", introLine(offer)));
@@ -102,7 +107,9 @@ function timelineFor(offer: LiveOffer): HTMLElement {
     el(
       "p",
       "attack-copy",
-      "No cancel is recorded. A fill clears at the curve price while the signed window is open.",
+      isExpired(offer)
+        ? `The signed window closed at ${whenUtc(offer.endTime)}. A fill reverts; a cancel returns the input to idle.`
+        : "No cancel is recorded. A fill clears at the curve price while the signed window is open.",
     ),
   );
   return note;
@@ -115,7 +122,11 @@ function introLine(offer: LiveOffer): string {
       ? `Cancel ready at block ${blockNumber(offer.cancelReadyAt)}.`
       : "No cancel is pending.";
   const recorded = recordedFor(offer.id);
-  if (!recorded || !agrees(offer)) return `${locked} ${ready}`;
+  if (!recorded || !agrees(offer)) {
+    return isExpired(offer)
+      ? `${locked} ${ready} The signed window closed at ${whenUtc(offer.endTime)}.`
+      : `${locked} ${ready}`;
+  }
   const diff = recorded.cancelReadyAt - recorded.fillBlock;
   if (diff > 0n) {
     return `${locked} ${ready} The recorded fill cleared ${blockNumber(diff)} blocks before the cancel matured.`;
