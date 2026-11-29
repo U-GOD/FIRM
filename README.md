@@ -6,6 +6,8 @@ A maker locks an input token and signs a price that decays on a straight line. A
 
 The chain is the QoreChain Diana testnet. The category is Post-Quantum dApp. This repository is the build. The spec is [IMPLEMENTATION.md](IMPLEMENTATION.md). The book is deployed at `0x9faf23f3014c0922ca7d70da87b6783a3d2b5619`.
 
+![The settlement book](docs/screenshots/landing.png)
+
 ## The problem
 
 A Dutch offer is a standing promise. From this time to that time, anyone may buy this inventory, and the price follows a curve the seller already signed. A filler who takes it is relying on the promise still being there when the transaction lands.
@@ -55,6 +57,10 @@ The contest demo uses a zero fee so the video is about the price and the refused
 Worked example, in whole tokens. fETH has 18 decimals and fUSD has 6. The price the maker signs is fUSD base units per 1e18 fETH base units, so 20 fUSD is the integer `20 * 10^6`, not `20 * 10^18`. The scale stays `1e18`.
 
 The faucet paid 0.5 fETH, so offer A locks 0.1 fETH. The line is still two hours from 20 fUSD down to 16 fUSD, with a cancel delay of 40 blocks. Diana blocks are about 1.3 seconds, so 40 blocks is a bit under a minute. At the midpoint the contract charges 18 fUSD per fETH, 1.8 fUSD for this size. A filler who sends a price of 1 reverts. The maker's secp256k1 key, which we will publish, reverts on cancel and on withdraw. The maker's ML-DSA-87 key can start the cancel, and a fill before those 40 blocks still clears. The recorded transactions are in [docs/RUN.md](docs/RUN.md).
+
+The offer sheet keeps the signed fields, the price line, and the blocks that decide whether a fill still clears.
+
+![Offer 1 term sheet](docs/screenshots/offer.png)
 
 ## What the contract does
 
@@ -113,6 +119,10 @@ Deposit prefers a hybrid `MsgCrossVMCall`, so the maker never opens an EVM windo
 
 After the tokens are in the book, withdraw is an ML-DSA-87 signature. Closing the maker's window is then enough. The classical key has nothing left to sign that the book will accept.
 
+The page surfaces the attack next to the recorded ML-DSA sequence. The hashes are the evidence, not a diagram.
+
+![The attack evidence](docs/screenshots/attack.png)
+
 ## What this build includes
 
 The contest build is one book, one pair, and a recorded attack.
@@ -124,9 +134,13 @@ We will ship:
 - A linear curve, a cancel delay, and a fee field that the demo sets to zero.
 - An attacker script that uses the maker's secp256k1 key and shows the reverts.
 - A filler script on a second key we control. That key is operator inventory. It is not a user.
-- A page with a landing and an app. A Diana wallet can deposit and fill. Opening, cancelling, and withdrawing stay with the post-quantum signature.
+- A single settlement-book page: the live book is the landing, an offer sheet prices the line and shows the block sequence, and the record lists every receipt. A Diana wallet can deposit and fill. Opening, cancelling, and withdrawing stay with the post-quantum signature.
 - Two QCAI audit reports and a short map of what we did with each finding.
 - `AI_USAGE.md`, written while the work happens.
+
+The record view lists every receipt from `docs/RUN.md`, grouped by offer.
+
+![The receipt record](docs/screenshots/record.png)
 
 Later, and not in the submitted build:
 
@@ -186,7 +200,7 @@ The honest first outsider is someone who runs the filler script against an offer
 | Diana deployment | `0x9faf23f3014c0922ca7d70da87b6783a3d2b5619`. `tokenA` is fETH, `tokenB` is fUSD. The deployer window is closed |
 | Offer A | Filled during the cancel delay. Hashes are in [docs/RUN.md](docs/RUN.md) |
 | Offer B | Cancel matured, fill reverted, input returned to idle. Hashes are in [docs/RUN.md](docs/RUN.md) |
-| Page | `npm run page` serves `web/`. The landing is separate from the app. A wallet on Diana can deposit and fill. Open, cancel, and withdraw stay in the scripts. Hashes link to [docs/RUN.md](docs/RUN.md). The explorer opens on mainnet until its header is set to Testnet |
+| Page | `npm run page` serves `web/`; `npm run build` writes `web/dist/`. The live book is the landing page. Offer sheets and the receipt record are hash routes. A wallet on Diana can deposit and fill. Open, cancel, and withdraw stay in the scripts. Hashes link to [docs/RUN.md](docs/RUN.md). The explorer opens on mainnet until its header is set to Testnet |
 | Audit | Both stages are in [docs/AUDIT.md](docs/AUDIT.md). Stage 1 scored 72. Stage 2 scored 78. Both are risk medium, and quantum readiness is not scored. The PDFs are [docs/audit/2026-11-27-stage-1.pdf](docs/audit/2026-11-27-stage-1.pdf) and [docs/audit/2026-11-28-stage-2.pdf](docs/audit/2026-11-28-stage-2.pdf) |
 | Outside filler | Not recruited |
 | Video | Not recorded |
@@ -202,6 +216,10 @@ Deployed on 25 November 2026. The deployer is `qor1y54dky94wj7sfj80pjmp4vkg7gjv3
 | Close the window | `E6648955F88F78B922E75B07AF15BC02704B964481D181EED6C26AA431006998` |
 
 Code for this project has to be written during the fest. The window opened on 4 November 2026. The deadline is 2 December 2026 at 23:59 UTC.
+
+The same book at 390px keeps the same fields and stacks the table.
+
+![The book on mobile](docs/screenshots/mobile.png)
 
 ## Build notes
 
