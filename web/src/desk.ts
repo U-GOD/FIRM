@@ -127,7 +127,7 @@ function holdingList(address: Address, held: Holdings): HTMLElement {
   row(list, "Idle", `${wholeUnits(held.idleA, held.tokenA)} · ${wholeUnits(held.idleB, held.tokenB)}`);
   const hint = document.createElement("p");
   hint.className = "note";
-  hint.textContent = "A deposit credits this wallet's idle balance. Opening, cancelling, and withdrawing need the maker's post-quantum signature, so this wallet cannot do those.";
+  hint.textContent = "A deposit credits this wallet's idle balance. On Diana this EVM call only executes while your account has an open EVM window. Opening, cancelling, and withdrawing need the maker's post-quantum signature, so this wallet cannot do those.";
   wrap.append(who, list, hint);
   return wrap;
 }
@@ -278,7 +278,10 @@ async function paintFill(offer: LiveOffer, body: HTMLElement): Promise<void> {
     const quote = document.createElement("p");
     quote.className = "quote";
     quote.textContent = `At this block the line is ${priceLabel(price, offer.tokenOut)}. A full fill pays ${wholeUnits(gross, offer.tokenOut)}.`;
-    body.append(quote);
+    const windowNote = document.createElement("p");
+    windowNote.className = "note";
+    windowNote.textContent = "Diana executes this fill as an EVM call only while your account has an open EVM window. The page cannot open one.";
+    body.append(quote, windowNote);
     const state = walletState();
     if (state.status !== "connected" || state.chainId !== 9800) {
       const button = document.createElement("button");
