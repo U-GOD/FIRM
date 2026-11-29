@@ -21,6 +21,19 @@ export function statusClass(status: number): string {
   return "";
 }
 
+/** The contract keeps an open offer after its signed window ends; the page says so. */
+export function isExpired(offer: LiveOffer, nowSeconds = Math.floor(Date.now() / 1000)): boolean {
+  return offer.status === 1 && BigInt(nowSeconds) > offer.endTime;
+}
+
+export function displayStatus(offer: LiveOffer, nowSeconds?: number): string {
+  return isExpired(offer, nowSeconds) ? "Expired" : statusName(offer.status);
+}
+
+export function displayStatusClass(offer: LiveOffer, nowSeconds?: number): string {
+  return isExpired(offer, nowSeconds) ? "expired" : statusClass(offer.status);
+}
+
 export function tokenLabel(address: Address): { symbol: string; decimals: number } | null {
   return known[address.toLowerCase()] ?? null;
 }
