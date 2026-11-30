@@ -8,6 +8,18 @@ The chain is the QoreChain Diana testnet. The category is Post-Quantum dApp. Thi
 
 Watch the 2:37 demo: [https://youtu.be/zoSd1IKWAY8](https://youtu.be/zoSd1IKWAY8).
 
+## For judges
+
+| Category requirement | Evidence |
+| --- | --- |
+| Scoped EVM window | `docs/RUN.md` records the deployer, attacker, and filler windows; the page states the browser boundary |
+| `pqcVerify` / `pqcKeyStatus` | `OfferBook._verify` calls `0x…0a01` and `0x…0a02`; `docs/SPIKE.md` and `npm run spike` show the real precompile |
+| Two-stage QCAI audit | Stage 1: 72/100; stage 2: 78/100; both medium; `docs/AUDIT.md` maps every finding |
+| Foundry tests | 32 tests across 5 suites, including curve fuzzing, replay, classical-key rejection, and the balance invariant |
+| Real workflow | Offer 4 opened, cancelled, and filled on Diana; Offer 5 is live; hashes in `docs/RUN.md` and the app’s Record page |
+
+The full one-page checklist is [docs/JUDGES.md](docs/JUDGES.md). The exact project-page copy is [docs/PROJECT_PAGE.md](docs/PROJECT_PAGE.md).
+
 ![The settlement book](docs/screenshots/landing.png)
 
 ## The problem
