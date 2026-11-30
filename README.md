@@ -6,6 +6,8 @@ A maker locks an input token and signs a price that decays on a straight line. A
 
 The chain is the QoreChain Diana testnet. The category is Post-Quantum dApp. This repository is the build. The spec is [IMPLEMENTATION.md](IMPLEMENTATION.md). The book is deployed at `0x9faf23f3014c0922ca7d70da87b6783a3d2b5619`.
 
+Watch the 2:37 demo: [https://youtu.be/zoSd1IKWAY8](https://youtu.be/zoSd1IKWAY8).
+
 ![The settlement book](docs/screenshots/landing.png)
 
 ## The problem
@@ -186,7 +188,7 @@ FIRM is the object those do not implement: a public curve a third party can fill
 
 Offer 4 is the real workflow: opened, cancelled, and filled on Diana during the recorded take. Offer 5 is open for the judges until 7 December 2026. The recorded A/B evidence remains the proof.
 
-The recorded cut is [docs/demo/firm-demo.mp4](docs/demo/firm-demo.mp4) (2:37, captions, synthetic narrator). The caption-only master is [docs/demo/firm-clean.mp4](docs/demo/firm-clean.mp4). The exact cue sheet is in [docs/demo/VOICEOVER.md](docs/demo/VOICEOVER.md).
+The recorded cut is on YouTube: [FIRM — 2:37 demo](https://youtu.be/zoSd1IKWAY8). The caption-only master is [docs/demo/firm-clean.mp4](docs/demo/firm-clean.mp4); the local MP4 backup is [docs/demo/firm-demo.mp4](docs/demo/firm-demo.mp4). The exact cue sheet is in [docs/demo/VOICEOVER.md](docs/demo/VOICEOVER.md).
 
 ## Users
 
@@ -246,7 +248,7 @@ The earlier Offer 3 take expired at 05:54 UTC on 29 November. It stays in the bo
 | Page | `npm run page` serves `web/`; `npm run build` writes `web/dist/`. The live book is the landing page. Offer sheets and the receipt record are hash routes. A wallet on Diana can deposit and fill while an EVM window is open; the page cannot open one, and the scripts do. Open, cancel, and withdraw stay in the scripts. Hashes link to [docs/RUN.md](docs/RUN.md). The explorer opens on mainnet until its header is set to Testnet |
 | Audit | Both stages are in [docs/AUDIT.md](docs/AUDIT.md). Stage 1 scored 72. Stage 2 scored 78. Both are risk medium, and quantum readiness is not scored. The PDFs are [docs/audit/2026-11-27-stage-1.pdf](docs/audit/2026-11-27-stage-1.pdf) and [docs/audit/2026-11-28-stage-2.pdf](docs/audit/2026-11-28-stage-2.pdf) |
 | Outside filler | Not recruited |
-| Video | Recorded 30 November 2026: [docs/demo/firm-demo.mp4](docs/demo/firm-demo.mp4) (2:37, captions, synthetic narrator). Clean master: [docs/demo/firm-clean.mp4](docs/demo/firm-clean.mp4) |
+| Video | [YouTube](https://youtu.be/zoSd1IKWAY8) — 2:37, captions, synthetic narrator. Local backup: [docs/demo/firm-demo.mp4](docs/demo/firm-demo.mp4). Clean master: [docs/demo/firm-clean.mp4](docs/demo/firm-clean.mp4) |
 
 Deployed on 25 November 2026. The deployer is `qor1y54dky94wj7sfj80pjmp4vkg7gjv35luf24fxs`. It holds QOR for gas and no fest tokens. Its ML-DSA key is algorithm 1 with `possession_proven` true.
 
