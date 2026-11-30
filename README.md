@@ -184,9 +184,9 @@ FIRM is the object those do not implement: a public curve a third party can fill
 | 2:25 | The deposit's hybrid verification on the explorer, and a local check that the same ML-DSA signature fails if one bit flips |
 | 2:50 | The limits, said out loud: the ML-DSA key can empty the book, mainnet verification is off, and the filler is our second key |
 
-Offer 3 is the live take: 0.01 fETH, the same line, a two-hour window, and a 40-block delay. The recorded A/B evidence remains the proof.
+Offer 4 is the real workflow: opened, cancelled, and filled on Diana during the recorded take. Offer 5 is open for the judges until 7 December 2026. The recorded A/B evidence remains the proof.
 
-The recorded cut is [docs/demo/firm-demo.mp4](docs/demo/firm-demo.mp4) (2:39, captions, synthetic scratch voice). The caption-only master is [docs/demo/firm-clean.mp4](docs/demo/firm-clean.mp4). The exact cue sheet is in [docs/demo/VOICEOVER.md](docs/demo/VOICEOVER.md).
+The recorded cut is [docs/demo/firm-demo.mp4](docs/demo/firm-demo.mp4) (2:37, captions, synthetic narrator). The caption-only master is [docs/demo/firm-clean.mp4](docs/demo/firm-clean.mp4). The exact cue sheet is in [docs/demo/VOICEOVER.md](docs/demo/VOICEOVER.md).
 
 ## Users
 
@@ -194,26 +194,42 @@ The person this is for, later, is a filler who will commit capital because the c
 
 The honest first outsider is someone who runs the filler script against an offer we funded and keeps the tokens. We do not call our own second wallet a user. We do not invent a market maker.
 
-## The recording offer
+## The recorded workflow and the live offer
 
-Offer 3 was opened on 29 November 2026 for the video. It is deliberately small, and it is not part of the filled/cancelled evidence.
+Offer 4 is the real workflow, run on 30 November 2026. The maker opened it, started the ML-DSA cancel, and the filler filled it during the delay. The page reads the resulting blocks and receipts from the chain.
 
 | Field | Value |
 | --- | --- |
-| Offer | 3 |
+| Offer | 4 (Offer C) |
 | Input | 0.01 fETH (`10000000000000000`) |
 | Line | 20 fUSD to 16 fUSD per fETH |
-| Window | 29 November 2026, 03:54–05:54 UTC |
+| Window | 30 November 2026, 01:19–03:19 UTC |
+| Cancel starts | Block 11,000,704 |
+| Cancel ready | Block 11,000,744 |
+| Fill | Block 11,000,707, 37 blocks before ready |
+| Unit price | 19,957,778 |
+| Payment | 199,577 fUSD base units |
+| Open hash | `2AECE70748DE312B2731B362ED08B9AB39E58A5123F52D10D1E3A4F7CD0936C7` |
+| ML-DSA cancel hash | `B542E874308F8CBBF66EF4937697058B9DA0F78DCD013F03462097379C703B73` |
+| Fill hash | `10DD61A3686F6B89276A6E6956A7AB4ED08D0B13A5487743167AAC5AF9418CF0` |
+
+![Offer 4, filled during the cancel delay](docs/screenshots/offer4.png)
+
+Offer 5 is deliberately left open for the judges. It is the same line, 0.01 fETH, and a 40-block cancel delay, with a seven-day window.
+
+| Field | Value |
+| --- | --- |
+| Offer | 5 (Offer D) |
+| Input | 0.01 fETH (`10000000000000000`) |
+| Window | 30 November 2026, 01:21 UTC – 7 December 2026, 01:21 UTC |
 | Cancel delay | 40 blocks |
-| Open block | 10,948,001 |
-| Open hash | `896D100D394E3DCFE5F57B2EF363EA70A84F4F12A590DFF745F8A11675F4F19B` |
-| Signed terms hash | `0x44fff947b0af81e0277b3f67d4231fdca9a04118313ace07f0b60a00602f9fd4` |
+| Open block | 11,000,752 |
+| Open hash | `7F81096674715679FAE35D334B36D82E713137060B1A6B549B55322AB5EEE76C` |
+| Signed terms hash | `0x0ee6b3528f02e42152719e8bf4b1e3c4ad2da5985953de10e48943987b61898f` |
 
-The maker moved 0.01 fETH from idle into the offer and kept 1 base unit idle. The page reads it live. If it fills, the fill hash goes in [docs/RUN.md](docs/RUN.md); if it does not, the A/B evidence stands on its own.
+![Offer 5, open for the judges](docs/screenshots/live-offer.png)
 
-When the camera is rolling, `npm run fill-c` starts the ML-DSA cancel and fills during the 40-block delay. The state file is `broadcast/offer-c-fill.json`, so a retry resumes instead of opening a second cancel.
-
-![Offer 3, open for the recording](docs/screenshots/live-offer.png)
+The earlier Offer 3 take expired at 05:54 UTC on 29 November. It stays in the book as `Expired`; the new workflow is Offer 4. For a live fill of Offer 5, `OFFER_ID=5 npm run fill-c` starts the cancel and fills during the delay. It consumes the open judge offer; the command refuses an expired window before sending anything.
 
 ## Status
 
@@ -225,11 +241,12 @@ When the camera is rolling, `npm run fill-c` starts the ML-DSA cancel and fills 
 | Diana deployment | `0x9faf23f3014c0922ca7d70da87b6783a3d2b5619`. `tokenA` is fETH, `tokenB` is fUSD. The deployer window is closed |
 | Offer A | Filled during the cancel delay. Hashes are in [docs/RUN.md](docs/RUN.md) |
 | Offer B | Cancel matured, fill reverted, input returned to idle. Hashes are in [docs/RUN.md](docs/RUN.md) |
-| Offer C (recording) | Opened for a two-hour recording window at block 10,948,001. See [The recording offer](#the-recording-offer) |
+| Offer C | Offer 4: opened, cancelled, and filled on 30 November 2026. Hashes are in [docs/RUN.md](docs/RUN.md). See [The recorded workflow](#the-recorded-workflow-and-the-live-offer) |
+| Offer D | Offer 5: open for the judges until 7 December 2026. Open hash `7F81096674715679FAE35D334B36D82E713137060B1A6B549B55322AB5EEE76C` |
 | Page | `npm run page` serves `web/`; `npm run build` writes `web/dist/`. The live book is the landing page. Offer sheets and the receipt record are hash routes. A wallet on Diana can deposit and fill while an EVM window is open; the page cannot open one, and the scripts do. Open, cancel, and withdraw stay in the scripts. Hashes link to [docs/RUN.md](docs/RUN.md). The explorer opens on mainnet until its header is set to Testnet |
 | Audit | Both stages are in [docs/AUDIT.md](docs/AUDIT.md). Stage 1 scored 72. Stage 2 scored 78. Both are risk medium, and quantum readiness is not scored. The PDFs are [docs/audit/2026-11-27-stage-1.pdf](docs/audit/2026-11-27-stage-1.pdf) and [docs/audit/2026-11-28-stage-2.pdf](docs/audit/2026-11-28-stage-2.pdf) |
 | Outside filler | Not recruited |
-| Video | Recorded 29 November 2026: [docs/demo/firm-demo.mp4](docs/demo/firm-demo.mp4) (2:39, captions). Clean master: [docs/demo/firm-clean.mp4](docs/demo/firm-clean.mp4) |
+| Video | Recorded 30 November 2026: [docs/demo/firm-demo.mp4](docs/demo/firm-demo.mp4) (2:37, captions, synthetic narrator). Clean master: [docs/demo/firm-clean.mp4](docs/demo/firm-clean.mp4) |
 
 Deployed on 25 November 2026. The deployer is `qor1y54dky94wj7sfj80pjmp4vkg7gjv35luf24fxs`. It holds QOR for gas and no fest tokens. Its ML-DSA key is algorithm 1 with `possession_proven` true.
 
