@@ -8,6 +8,7 @@
     "offer-a": "tsx script/live/offer-a.ts",
     "offer-b": "tsx script/live/cancel.ts",
     "offer-c": "tsx script/live/offer-c.ts",
+    "fund-demo": "tsx script/live/fund-demo.ts",
     "fill-c": "tsx script/live/fill-c.ts",
     "page": "vite --config web/vite.config.ts",
     "build": "vite build --config web/vite.config.ts",
