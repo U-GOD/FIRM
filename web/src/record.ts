@@ -25,7 +25,7 @@ export function recordView(): HTMLElement {
     el(
       "p",
       "record-lede",
-      "The book has two recorded outcomes. Offer A fills before the post-quantum cancel matures. Offer B lets the cancel mature, and the fill reverts. The hashes are the evidence.",
+      "The book has three recorded outcomes. Offer A fills before the post-quantum cancel matures. Offer B lets the cancel mature, and the fill reverts. Offer C is the new live-workflow fill during its cancel delay. The hashes are the evidence.",
     ),
   );
   page.append(
@@ -36,7 +36,7 @@ export function recordView(): HTMLElement {
     ),
   );
 
-  for (const run of RUNS) {
+  for (const run of [...RUNS].sort((left, right) => Number(left.id - right.id))) {
     page.append(runSection(run));
   }
   return page;
@@ -45,7 +45,7 @@ export function recordView(): HTMLElement {
 function runSection(run: (typeof RUNS)[number]): HTMLElement {
   const { id, title, rows } = run;
   const section = el("section", "run");
-  const recorded = id === 1n ? RECORDED.offerA : RECORDED.offerB;
+  const recorded = id === 1n ? RECORDED.offerA : id === 2n ? RECORDED.offerB : RECORDED.offerC;
   const filled = recorded.fillStatus === "success";
   const runHead = el("div", "run-head");
   const heading = el("div");
@@ -64,15 +64,13 @@ function runSection(run: (typeof RUNS)[number]): HTMLElement {
   section.append(runHead);
 
   const diff = recorded.cancelReadyAt - recorded.fillBlock;
-  section.append(
-    el(
-      "p",
-      "run-summary",
-      filled
-        ? `The attacker's startCancel, fill at a price of 1, and withdraw all reverted. The ML-DSA cancel started at block ${blockNumber(recorded.cancelStart)} and matured at ${blockNumber(recorded.cancelReadyAt)}. The fill at ${blockNumber(recorded.fillBlock)} still cleared, ${blockNumber(diff)} blocks before the delay ended.`
-        : `The ML-DSA cancel started at block ${blockNumber(recorded.cancelStart)} and matured at ${blockNumber(recorded.cancelReadyAt)}. The fill at ${blockNumber(recorded.fillBlock)} reverted, ${blockNumber(-diff)} blocks after the delay ended. finalizeCancel returned the input to idle.`,
-    ),
-  );
+  const attacker = title === "Offer A";
+  const summary = filled
+    ? attacker
+      ? `The attacker's startCancel, fill at a price of 1, and withdraw all reverted. The ML-DSA cancel started at block ${blockNumber(recorded.cancelStart)} and matured at ${blockNumber(recorded.cancelReadyAt)}. The fill at ${blockNumber(recorded.fillBlock)} still cleared, ${blockNumber(diff)} blocks before the delay ended.`
+      : `The ML-DSA cancel started at block ${blockNumber(recorded.cancelStart)} and matured at ${blockNumber(recorded.cancelReadyAt)}. The fill at ${blockNumber(recorded.fillBlock)} still cleared, ${blockNumber(diff)} blocks before the delay ended. The output went to the signed recipient.`
+    : `The ML-DSA cancel started at block ${blockNumber(recorded.cancelStart)} and matured at ${blockNumber(recorded.cancelReadyAt)}. The fill at ${blockNumber(recorded.fillBlock)} reverted, ${blockNumber(-diff)} blocks after the delay ended. finalizeCancel returned the input to idle.`;
+  section.append(el("p", "run-summary", summary));
 
   const grid = el("div", "run-grid");
   grid.append(
