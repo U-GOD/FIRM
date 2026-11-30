@@ -61,7 +61,7 @@ Recorded on 26 November 2026. Offer 2 on the same book. It locks 0.01 fETH (`10^
 
 Cancel started at height 10758125. `cancelReadyAt` is block 10758165. The fill receipt is status `0x0` in block 10758171. After finalize, offer 2 is cancelled, fETH reserved is 0, and the maker's idle fETH is `10000000000000001` (the 0.01 fETH plus the 1 base unit left from offer A). The filler window read was `found: false` and `live: false`.
 
-## Offer C (recording)
+## Offer 3 (expired recording take)
 
 Opened on 29 November 2026 for the three-minute recording. This offer is not part of the filled/cancelled evidence above. It is a live, time-boxed take.
 
@@ -77,3 +77,39 @@ Opened on 29 November 2026 for the three-minute recording. This offer is not par
 | Terms hash | `0x44fff947b0af81e0277b3f67d4231fdca9a04118313ace07f0b60a00602f9fd4` |
 
 The open transaction left the maker with 1 base unit idle and reserved 0.01 fETH. If the offer fills, the fill receipt belongs here. If the window closes unfilled, the status remains Open until the maker cancels. The page labels that state Expired.
+
+## Offer C (Offer 4, real workflow)
+
+Recorded on 30 November 2026. Offer 4 is the real open, cancel, and fill sequence. It is the third recorded outcome in the app.
+
+| Step | Hash |
+| --- | --- |
+| Convert 0.03 fETH | `C4752AFD69809DF56B3B11801F9EBEF2FCFFBF34F92DFFD9E8BB36C531DC1494` |
+| Approve the book | `3EF62ECC16A48345AD2325BA0C3E5C8E9707957BCA20E258F2C94869618509B7` |
+| Deposit 0.03 fETH | `13873DA6F289EACADE2A9AFCB48E29A2475E9625192A3E855401D99D2F00B848` |
+| Clear the approval | `82B25A4A0EBE7639C5EDE4A75FD1ADF8AAAEF4381838F59BE0012CCE35C5922F` |
+| Open offer 4 | `2AECE70748DE312B2731B362ED08B9AB39E58A5123F52D10D1E3A4F7CD0936C7` |
+| Fund the filler | `EE512107C77505B055D9E3541A24B3D80AFAAB05D46CAD743339E49DC876D394` |
+| Convert 5 fUSD | `5C55F3DACFE2713B806821E93F70093B5D815489D9AC630A603D70EAB2A792A8` |
+| Filler approves the book | `54788ED5EC1EB23B9D4096CDCDF3E6EA352BBBF3131F5D032AC53EA6FC94684E` |
+| ML-DSA `startCancel` | `B542E874308F8CBBF66EF4937697058B9DA0F78DCD013F03462097379C703B73` |
+| Fill | `10DD61A3686F6B89276A6E6956A7AB4ED08D0B13A5487743167AAC5AF9418CF0` |
+
+The cancel started at block 11,000,704 and `cancelReadyAt` is 11,000,744. The fill is in block 11,000,707, 37 blocks before the delay ended. The unit price is `19957778` fUSD base units per `10^18` fETH; the payment is `199577` fUSD base units.
+
+## Offer D (Offer 5, live for the judges)
+
+Opened on 30 November 2026 at 01:21 UTC for a seven-day window. This offer is deliberately left open for the judges. It is not part of the recorded fill evidence.
+
+| Field | Value |
+| --- | --- |
+| Offer | 5 |
+| Amount | 0.01 fETH (`10000000000000000`) |
+| Line | 20 fUSD to 16 fUSD per fETH |
+| Window | 30 November 2026, 01:21 UTC – 7 December 2026, 01:21 UTC |
+| Cancel delay | 40 blocks |
+| Open block | 11,000,752 |
+| Open hash | `7F81096674715679FAE35D334B36D82E713137060B1A6B549B55322AB5EEE76C` |
+| Terms hash | `0x0ee6b3528f02e42152719e8bf4b1e3c4ad2da5985953de10e48943987b61898f` |
+
+The maker holds 0.01 fETH idle and 0.02 fETH reserved: 0.01 for the expired Offer 3 and 0.01 for Offer 5.
