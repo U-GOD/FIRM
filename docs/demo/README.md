@@ -1,5 +1,7 @@
 # FIRM demo cuts
 
+Watch: https://youtu.be/zoSd1IKWAY8
+
 Recorded on 30 November 2026 against the live settlement book on QoreChain
 Diana. The cut uses the public page and live chain reads. It does not use a
 browser wallet extension.
