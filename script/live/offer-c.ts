@@ -17,8 +17,8 @@ import {
 import { CHAIN_ID, encodeOffer, type OfferTerms } from "./message.js";
 
 /** Small live offer for the recording. The maker keeps 1 base unit idle. */
-const AMOUNT = 10_000_000_000_000_000n;
-const DURATION = 7_200n;
+const AMOUNT = BigInt(process.env.OFFER_AMOUNT ?? "10000000000000000");
+const DURATION = BigInt(process.env.OFFER_DURATION ?? "7200");
 const DELAY = 40n;
 const START_PRICE = 20_000_000n;
 const END_PRICE = 16_000_000n;
