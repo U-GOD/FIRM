@@ -5,6 +5,7 @@ import {
   connect,
   loadEnvFile,
   publicClient,
+  readOffer,
   type OfferState,
 } from "./book.js";
 import { runFill } from "./fill.js";
@@ -24,15 +25,39 @@ function saveState(state: OfferState): void {
 async function main(): Promise<void> {
   loadEnvFile();
   const { maker, filler } = await accounts();
-  const state = loadState();
+  const requestedId = process.env.OFFER_ID?.trim() || "3";
+  let state = loadState();
+  if (state.offerId !== requestedId) state = { offerId: requestedId };
+  state.offerId = requestedId;
+
+  const book = bookAddress();
+  const client = publicClient();
+  const id = BigInt(requestedId);
+  const [offer, block] = await Promise.all([
+    readOffer(client, book, id),
+    client.getBlock(),
+  ]);
+  if (offer.status !== 1 && offer.status !== 3) {
+    throw new Error(`Offer ${requestedId} status ${offer.status}; it is not open.`);
+  }
+  if (block.timestamp > offer.endTime) {
+    throw new Error(
+      `Offer ${requestedId} window closed at ${new Date(Number(offer.endTime) * 1000).toISOString()}; ` +
+      "open a fresh offer before running fill-c.",
+    );
+  }
+  if (offer.cancelReadyAt !== 0n && block.number >= offer.cancelReadyAt) {
+    throw new Error(`Offer ${requestedId} cancel matured; a fill reverts.`);
+  }
+
   const transport = await connect();
   try {
     await runFill({
       transport,
-      publicClient: publicClient(),
+      publicClient: client,
       maker,
       filler,
-      book: bookAddress(),
+      book,
       state,
       save: () => saveState(state),
     });
