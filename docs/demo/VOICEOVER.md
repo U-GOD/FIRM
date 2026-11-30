@@ -1,5 +1,7 @@
 # FIRM voiceover cue sheet
 
+Watch: https://youtu.be/zoSd1IKWAY8
+
 These are the captions in `firm-clean.mp4`. The synthetic narrator in
 `firm-demo.mp4` follows the same order. Read them in your own voice over the
 clean master if you want a human take.
