@@ -32,11 +32,26 @@ export const RECORDED = {
     runTitle: "Offer B",
     fillStep: "Matured fill",
   },
+  offerC: {
+    id: 4n,
+    amount: 10n ** 16n,
+    status: 2,
+    cancelStart: 11000704n,
+    cancelReadyAt: 11000744n,
+    fillBlock: 11000707n,
+    fillStatus: "success" as const,
+    unitPrice: 19957778n,
+    gross: 199577n,
+    recordedOn: "30 November 2026",
+    runTitle: "Offer C",
+    fillStep: "Fill",
+  },
 } as const;
 
 export function recordedFor(id: bigint) {
   if (id === RECORDED.offerA.id) return RECORDED.offerA;
   if (id === RECORDED.offerB.id) return RECORDED.offerB;
+  if (id === RECORDED.offerC.id) return RECORDED.offerC;
   return null;
 }
 
@@ -67,6 +82,22 @@ export const RUNS: { id: bigint; title: string; rows: { step: string; hash: stri
       { step: "Filler approves the book", hash: "7657753DC76CD8ACF9BCD8BD8080C27542E9880037A3FBEC219B1F0AF8EF5C0E" },
       { step: "ML-DSA startCancel", hash: "00D6D5B16A81A0E4B392A43D12AA9169F4ED3B1430BDD2437216D6EBED2C5133" },
       { step: "Fill", hash: "728AF94ED8A562194B1B9BC013059E5D890317458D35E582AA981F21DBD7E3A1" },
+    ],
+  },
+  {
+    id: 4n,
+    title: "Offer C",
+    rows: [
+      { step: "Convert 0.03 fETH", hash: "C4752AFD69809DF56B3B11801F9EBEF2FCFFBF34F92DFFD9E8BB36C531DC1494" },
+      { step: "Approve the book", hash: "3EF62ECC16A48345AD2325BA0C3E5C8E9707957BCA20E258F2C94869618509B7" },
+      { step: "Deposit 0.03 fETH", hash: "13873DA6F289EACADE2A9AFCB48E29A2475E9625192A3E855401D99D2F00B848" },
+      { step: "Clear the approval", hash: "82B25A4A0EBE7639C5EDE4A75FD1ADF8AAAEF4381838F59BE0012CCE35C5922F" },
+      { step: "Open offer 4", hash: "2AECE70748DE312B2731B362ED08B9AB39E58A5123F52D10D1E3A4F7CD0936C7" },
+      { step: "Fund the filler", hash: "EE512107C77505B055D9E3541A24B3D80AFAAB05D46CAD743339E49DC876D394" },
+      { step: "Convert 5 fUSD", hash: "5C55F3DACFE2713B806821E93F70093B5D815489D9AC630A603D70EAB2A792A8" },
+      { step: "Filler approves the book", hash: "54788ED5EC1EB23B9D4096CDCDF3E6EA352BBBF3131F5D032AC53EA6FC94684E" },
+      { step: "ML-DSA startCancel", hash: "B542E874308F8CBBF66EF4937697058B9DA0F78DCD013F03462097379C703B73" },
+      { step: "Fill", hash: "10DD61A3686F6B89276A6E6956A7AB4ED08D0B13A5487743167AAC5AF9418CF0" },
     ],
   },
   {
